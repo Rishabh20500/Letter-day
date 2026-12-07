@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Letter For Sriii 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(180deg, #ffdbe8 0%, #ffeaf2 50%, #fff5f8 100%);
+      color: #4a2c38;
+      overflow-x: hidden;
+    }
+
+    #heartsCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .clouds {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      filter: blur(1px);
+      animation: drift linear infinite;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: '';
+      position: absolute;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 50%;
+    }
+
+    .cloud-1 {
+      width: 140px;
+      height: 44px;
+      top: 12%;
+      left: -160px;
+      animation-duration: 34s;
+    }
+    .cloud-1::before { width: 58px; height: 58px; top: -24px; left: 22px; }
+    .cloud-1::after { width: 46px; height: 46px; top: -18px; right: 24px; }
+
+    .cloud-2 {
+      width: 180px;
+      height: 52px;
+      top: 34%;
+      left: -200px;
+      animation-duration: 44s;
+      animation-delay: -14s;
+      opacity: 0.65;
+    }
+    .cloud-2::before { width: 72px; height: 72px; top: -30px; left: 32px; }
+    .cloud-2::after { width: 56px; height: 56px; top: -20px; right: 28px; }
+
+    .cloud-3 {
+      width: 120px;
+      height: 38px;
+      top: 68%;
+      left: -150px;
+      animation-duration: 38s;
+      animation-delay: -22s;
+      opacity: 0.7;
+    }
+    .cloud-3::before { width: 50px; height: 50px; top: -20px; left: 20px; }
+    .cloud-3::after { width: 40px; height: 40px; top: -14px; right: 18px; }
+
+    @keyframes drift {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 260px)); }
+    }
+
+    .top-badge {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(248, 180, 204, 0.6);
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(217, 83, 132, 0.12);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #b84b76;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f06292;
+      box-shadow: 0 0 0 3px rgba(240, 98, 146, 0.22);
+    }
+
+    #planeStage {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    #planeStage.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.96);
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 42px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88%;
+      max-width: 340px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #a94a70;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 180, 204, 0.55);
+      box-shadow: 0 6px 20px rgba(217, 83, 132, 0.1);
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-4px); }
+    }
+
+    #planeWrapper {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      transition: left 0.48s cubic-bezier(0.22, 1, 0.36, 1), top 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      user-select: none;
+      z-index: 12;
+    }
+
+    .plane-bob {
+      animation: floatPlane 2.8s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .plane-svg {
+      width: 112px;
+      height: 112px;
+      filter: drop-shadow(0 14px 16px rgba(209, 77, 126, 0.22));
+      transition: transform 0.35s ease;
+    }
+
+    #planeWrapper.caught .plane-bob {
+      animation: catchSpin 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes floatPlane {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-14px) rotate(4deg); }
+    }
+
+    @keyframes catchSpin {
+      0% { transform: scale(1) rotate(0deg); opacity: 1; }
+      45% { transform: scale(1.22) rotate(360deg); opacity: 1; }
+      100% { transform: scale(0.4) rotate(400deg); opacity: 0; }
+    }
+
+    .speech-bubble {
+      position: absolute;
+      bottom: calc(100% + 4px);
+      left: 50%;
+      transform: translateX(-50%) scale(0.85);
+      background: #ffffff;
+      color: #c24174;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 18px;
+      white-space: nowrap;
+      border: 1.5px solid #f8b4cc;
+      box-shadow: 0 8px 20px rgba(217, 83, 132, 0.16);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 7px 7px 0 7px;
+      border-style: solid;
+      border-color: #ffffff transparent transparent transparent;
+    }
+
+    .speech-bubble.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 30;
+      font-size: 1.2rem;
+      animation: burstFly 0.95s ease-out forwards;
+    }
+
+    @keyframes burstFly {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(var(--rot)); opacity: 0; }
+    }
+
+    #unfoldStage {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+      pointer-events: none;
+    }
+
+    #unfoldStage.active {
+      display: flex;
+    }
+
+    .fold-sheet {
+      width: min(86vw, 360px);
+      height: 220px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: foldArrive 0.35s ease-out forwards;
+    }
+
+    @keyframes foldArrive {
+      from { transform: scale(0.65); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .fold-panel {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: repeating-linear-gradient(135deg, #f8b4cc 0px, #f8b4cc 12px, #ffffff 12px, #ffffff 24px);
+      padding: 8px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(217, 83, 132, 0.2);
+      backface-visibility: hidden;
+    }
+
+    .fold-panel-inner {
+      width: 100%;
+      height: 100%;
+      background: #fffbfc;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #d95384;
+      font-family: 'Kalam', cursive;
+      font-size: 1.25rem;
+    }
+
+    .fold-top {
+      top: 0;
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .fold-bottom {
+      bottom: 0;
+      transform-origin: bottom center;
+      transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1) 0.12s;
+    }
+
+    .fold-sheet.open .fold-top {
+      transform: rotateX(165deg);
+    }
+
+    .fold-sheet.open .fold-bottom {
+      transform: rotateX(-165deg);
+    }
+
+    #letterStage {
+      position: relative;
+      z-index: 12;
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      padding: 72px 16px 48px;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    #letterStage.visible {
+      display: flex;
+    }
+
+    .airmail-frame {
+      width: 100%;
+      max-width: 560px;
+      padding: 11px;
+      border-radius: 22px;
+      background: repeating-linear-gradient(
+        135deg,
+        #f8b4cc 0px,
+        #f8b4cc 14px,
+        #ffffff 14px,
+        #ffffff 28px
+      );
+      box-shadow: 0 22px 48px rgba(205, 86, 132, 0.22), 0 4px 12px rgba(205, 86, 132, 0.1);
+      transform-origin: center top;
+      animation: letterReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes letterReveal {
+      0% {
+        opacity: 0;
+        transform: perspective(1000px) rotateX(-26deg) scaleY(0.75) translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1000px) rotateX(0deg) scaleY(1) translateY(0);
+      }
+    }
+
+    .letter-paper {
+      position: relative;
+      background-color: #fffcfd;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 33px,
+        rgba(248, 180, 204, 0.28) 33px,
+        rgba(248, 180, 204, 0.28) 34px
+      );
+      border-radius: 14px;
+      padding: 26px 22px 34px;
+      overflow: hidden;
+    }
+
+    .doodle-lily {
+      position: absolute;
+      top: 10px;
+      left: 8px;
+      width: 96px;
+      height: 96px;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .doodle-sunflower {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      width: 104px;
+      height: 104px;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .paper-heart {
+      position: absolute;
+      color: #f48fb1;
+      opacity: 0.45;
+      pointer-events: none;
+      user-select: none;
+      font-size: 0.95rem;
+    }
+
+    .letter-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .via-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #d95384;
+      margin-bottom: 3px;
+    }
+
+    .date-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #9e6b80;
+    }
+
+    .stamp-box {
+      border: 2px dashed #f3a4c1;
+      border-radius: 10px;
+      padding: 7px 10px;
+      text-align: center;
+      background: rgba(255, 240, 246, 0.75);
+      transform: rotate(3deg);
+      flex-shrink: 0;
+    }
+
+    .stamp-title {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #c24174;
+    }
+
+    .stamp-icon {
+      display: block;
+      margin: 3px auto;
+      width: 24px;
+      height: 24px;
+    }
+
+    .stamp-date {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #b46082;
+    }
+
+    .letter-content {
+      position: relative;
+      z-index: 2;
+      font-family: 'Kalam', cursive;
+      font-size: 1.16rem;
+      line-height: 1.85;
+      color: #4a2c38;
+    }
+
+    .salutation {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #c23b70;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .letter-content p {
+      margin-bottom: 16px;
+      white-space: pre-wrap;
+    }
+
+    .ps-line {
+      margin-top: 20px;
+      font-size: 1.08rem;
+      color: #7d445b;
+      font-style: italic;
+    }
+
+    .signature-block {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .from-label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #b86888;
+      margin-bottom: 2px;
+    }
+
+    .sender-name {
+      font-family: 'Kalam', cursive;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #d94c82;
+      line-height: 1.1;
+    }
+
+    @media (min-width: 520px) {
+      .letter-paper {
+        padding: 36px 38px 42px;
+      }
+      .letter-content {
+        font-size: 1.24rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="clouds">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <canvas id="heartsCanvas"></canvas>
+
+  <div class="top-badge">
+    <span class="badge-dot"></span>
+    <span>DEC 7 • NATIONAL LETTER WRITING DAY</span>
+  </div>
+
+  <main id="planeStage">
+    <div id="planeWrapper" role="button" aria-label="Catch the paper airplane">
+      <div class="speech-bubble" id="speechBubble">Too slow! 😜</div>
+      <div class="plane-bob">
+        <svg class="plane-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 58L108 16L74 104L53 69L12 58Z" fill="#FFFFFF" stroke="#E5739E" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M108 16L53 69L59 92L74 75" fill="#FFE0EC" stroke="#E5739E" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M108 16L53 69" stroke="#F08EB3" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M73 49C73 46.8 75.7 45.6 77.2 47.2C78.7 45.6 81.4 46.8 81.4 49C81.4 51.8 77.2 54.4 77.2 54.4C77.2 54.4 73 51.8 73 49Z" fill="#F06292"/>
+        </svg>
+      </div>
+    </div>
+    <div class="stage-hint" id="stageHint">Tap the paper airplane to catch your letter 💌</div>
+  </main>
+
+  <div id="unfoldStage">
+    <div class="fold-sheet" id="foldSheet">
+      <div class="fold-panel fold-top">
+        <div class="fold-panel-inner">For Sriii 💗</div>
+      </div>
+      <div class="fold-panel fold-bottom">
+        <div class="fold-panel-inner">Opening... ✨</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="letterStage">
+    <div class="airmail-frame">
+      <article class="letter-paper">
+        <svg class="doodle-lily" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 104C36 82 54 62 72 44" stroke="#d95384" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M72 44C62 24 72 10 86 16C94 28 84 40 72 44Z" stroke="#d95384" stroke-width="2"/>
+          <path d="M72 44C88 30 106 34 104 48C94 58 80 52 72 44Z" stroke="#d95384" stroke-width="2"/>
+          <path d="M72 44C56 38 40 44 44 58C54 64 66 56 72 44Z" stroke="#d95384" stroke-width="2"/>
+          <path d="M72 44C76 62 88 74 96 66C98 56 86 48 72 44Z" stroke="#d95384" stroke-width="2"/>
+          <path d="M44 76C30 72 20 80 28 90C36 92 42 84 44 76Z" stroke="#d95384" stroke-width="1.8"/>
+        </svg>
+
+        <svg class="doodle-sunflower" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="64" cy="54" r="14" stroke="#d95384" stroke-width="2.2"/>
+          <path d="M64 20C68 28 68 34 64 40C60 34 60 28 64 20Z" stroke="#d95384" stroke-width="1.8"/>
+          <path d="M64 68C68 74 68 80 64 88C60 80 60 74 64 68Z" stroke="#d95384" stroke-width="1.8"/>
+          <path d="M30 54C38 50 44 50 50 54C44 58 38 58 30 54Z" stroke="#d95384" stroke-width="1.8"/>
+          <path d="M78 54C84 50 90 50 98 54C90 58 84 58 78 54Z" stroke="#d95384" stroke-width="1.8"/>
+          <path d="M40 30C47 33 52 38 54 44C47 43 42 38 40 30Z" stroke="#d95384" stroke-width="1.8"/>
+          <path d="M88 30C86 38 81 43 74 44C76 38 81 33 88 30Z" stroke="#d95384" stroke-width="1.8"/>
+          <path d="M40 78C42 70 47 65 54 64C52 70 47 75 40 78Z" stroke="#d95384" stroke-width="1.8"/>
+          <path d="M88 78C81 75 76 70 74 64C81 65 86 70 88 78Z" stroke="#d95384" stroke-width="1.8"/>
+          <path d="M64 88C62 98 58 106 54 114" stroke="#d95384" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+
+        <span class="paper-heart" style="top: 118px; right: 20px; transform: rotate(14deg);">♡</span>
+        <span class="paper-heart" style="top: 270px; left: 10px; font-size: 0.8rem; transform: rotate(-12deg);">♥</span>
+        <span class="paper-heart" style="top: 440px; right: 16px; font-size: 1.05rem; transform: rotate(18deg);">♥</span>
+        <span class="paper-heart" style="top: 630px; left: 12px; font-size: 0.9rem; transform: rotate(-16deg);">♡</span>
+        <span class="paper-heart" style="bottom: 130px; right: 24px; font-size: 0.85rem; transform: rotate(10deg);">♥</span>
+        <span class="paper-heart" style="bottom: 42px; left: 52%; font-size: 0.9rem; transform: rotate(-8deg);">♡</span>
+
+        <header class="letter-header">
+          <div>
+            <div class="via-label">VIA PAPER AIRPLANE</div>
+            <div class="date-label">December 7, 2026</div>
+          </div>
+          <div class="stamp-box">
+            <div class="stamp-title">AIRMAIL</div>
+            <svg class="stamp-icon" viewBox="0 0 24 24" fill="none" stroke="#d95384" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2L11 13"></path>
+              <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+            </svg>
+            <div class="stamp-date">DEC 7</div>
+          </div>
+        </header>
+
+        <div class="letter-content">
+          <div class="salutation">Dear Sriii,</div>
+
+          <p>Happy National Letter Writting Day!  I love you babieee, as much as I say it, it will always be more than that.</p>
+
+          <p>Some words are too warm to be sent as ordinary texts and should be folded in written letters, as it's the perfect day for it, I wanted to write this.</p>
+
+          <p>I'll run out of paper long before I run out of words to write about you. Yk i loved being alone but that is why i knew you were different because for the first time ever i wanted someone else's company more than my own. Maybe the little me always wanted someone like you. Yk why I love you, so I won't write case it won't be a letter then, it will become a whole BOOK 😭. I read our chats, I admire your pics in my phone, I love watching you as I always do and as I'm such a lazy person and all I don't ever get bored of watching the same vids of you on repeat for a 100th. From stalking your account to stalking what reels you liked so I could follow them to make you happy with your expectations and then try my best to exceed those is the way I will show you my love.</p>
+
+          <p>Ahhhhhh... I'm such a writter yrrrr, meeting you was like a writting a song or a poetry, it was just words till you came and then those words found whom they are written for.</p>
+
+          <p>I love you and I am sooo proud of you for everything you do. Idk who else but you'll always have someone who is constantly loving you and proud of you from afar. And I promise to always do this.</p>
+
+          <p class="ps-line">P.S. sorry it's a long letter 😭 but bruhhh</p>
+
+          <div class="signature-block">
+            <span class="from-label">From your</span>
+            <span class="sender-name">Bhondu 💕</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    const canvas = document.getElementById('heartsCanvas');
+    const ctx = canvas.getContext('2d');
+    let hearts = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function createHeart(randomY) {
+      const colors = ['#f8a5c2', '#f78fb3', '#ffffff', '#ffb8d1', '#f3a6c8'];
+      return {
+        x: Math.random() * canvas.width,
+        y: randomY ? Math.random() * canvas.height : -20,
+        size: 6 + Math.random() * 9,
+        speedY: 0.6 + Math.random() * 1.15,
+        swayAmp: 0.35 + Math.random() * 0.65,
+        swaySpeed: 0.012 + Math.random() * 0.018,
+        phase: Math.random() * Math.PI * 2,
+        rot: (Math.random() - 0.5) * 0.6,
+        alpha: 0.35 + Math.random() * 0.45,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      };
+    }
+
+    function initHearts() {
+      resizeCanvas();
+      hearts = [];
+      const count = Math.min(36, Math.max(20, Math.floor(window.innerWidth / 22)));
+      for (let i = 0; i < count; i++) {
+        hearts.push(createHeart(true));
+      }
+    }
+
+    function drawHeart(x, y, size, rot, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(0, topCurveHeight);
+      ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+      ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.2, 0, size);
+      ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.2, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+      ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateHearts() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < hearts.length; i++) {
+        const h = hearts[i];
+        h.y += h.speedY;
+        h.phase += h.swaySpeed;
+        h.x += Math.sin(h.phase) * h.swayAmp;
+        drawHeart(h.x, h.y, h.size, h.rot + Math.sin(h.phase) * 0.15, h.color, h.alpha);
+        if (h.y > canvas.height + 24) {
+          hearts[i] = createHeart(false);
+        }
+      }
+      requestAnimationFrame(animateHearts);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    initHearts();
+    animateHearts();
+
+    const planeStage = document.getElementById('planeStage');
+    const planeWrapper = document.getElementById('planeWrapper');
+    const speechBubble = document.getElementById('speechBubble');
+    const stageHint = document.getElementById('stageHint');
+    const unfoldStage = document.getElementById('unfoldStage');
+    const foldSheet = document.getElementById('foldSheet');
+    const letterStage = document.getElementById('letterStage');
+
+    const dodgeLines = [
+      'Too slow! 😜',
+      'Nope, missed me! ✈️',
+      'Hehe almost! One more try 🤭'
+    ];
+
+    let taps = 0;
+    let locked = false;
+    let curLeft = 50;
+    let curTop = 48;
+
+    function spawnHeartBurst(x, y) {
+      const icons = ['💗', '💖', '💕', '🌸', '✨'];
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-heart';
+        el.textContent = icons[i % icons.length];
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.35;
+        const dist = 55 + Math.random() * 75;
+        el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        el.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+        el.style.setProperty('--rot', (Math.random() * 80 - 40) + 'deg');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1000);
+      }
+    }
+
+    function movePlaneRandomly() {
+      let nextLeft, nextTop, tries = 0;
+      do {
+        nextLeft = 22 + Math.random() * 56;
+        nextTop = 26 + Math.random() * 44;
+        tries++;
+      } while (Math.hypot(nextLeft - curLeft, nextTop - curTop) < 26 && tries < 12);
+
+      curLeft = nextLeft;
+      curTop = nextTop;
+      planeWrapper.style.left = curLeft + '%';
+      planeWrapper.style.top = curTop + '%';
+    }
+
+    planeWrapper.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (locked) return;
+
+      if (taps < dodgeLines.length) {
+        speechBubble.textContent = dodgeLines[taps];
+        speechBubble.classList.add('show');
+        movePlaneRandomly();
+        taps++;
+        if (taps === dodgeLines.length) {
+          stageHint.textContent = 'Okay okay, catch it now! 💗';
+        }
+      } else {
+        locked = true;
+        const rect = planeWrapper.getBoundingClientRect();
+        spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+        speechBubble.textContent = "Okay, fine... it's yours! 💕";
+        speechBubble.classList.add('show');
+        stageHint.style.opacity = '0';
+        planeWrapper.classList.add('caught');
+
+        setTimeout(() => {
+          planeStage.classList.add('hidden');
+          unfoldStage.classList.add('active');
+          setTimeout(() => {
+            foldSheet.classList.add('open');
+          }, 180);
+        }, 550);
+
+        setTimeout(() => {
+          unfoldStage.classList.remove('active');
+          letterStage.classList.add('visible');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 1450);
+      }
+    });
+  </script>
+</body>
+</html>
